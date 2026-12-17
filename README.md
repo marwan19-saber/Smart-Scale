@@ -1,7 +1,7 @@
 # Smart Scale
 
 Classifies 6 items from a photo: apple, banana, lemon, onion, potato, tomato.
-Classical machine learning only, no deep learning.
+Classical machine learning and deep learning 
 
 ## Files
 | File | What it is |
