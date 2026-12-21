@@ -1,0 +1,22 @@
+mqtt:
+  broker_host: "127.0.0.1"
+  broker_port: 1883
+  client_id: "fastapi-smart-scale"
+  event_topic: "scale/events"
+  keepalive_sec: 60
+
+camera:
+  index: 2
+  width: 640
+  height: 480
+  max_frame_age_sec: 1.0
+
+pipeline:
+  save_debug_frames: true
+  debug_dir: "captures"
+
+model:
+  type: "sklearn"                    # "dummy" | "sklearn"
+  models_dir: "models"
+  model_path: "models/smart_scale_vote_inference.joblib"
+  confidence_threshold: 0.60
