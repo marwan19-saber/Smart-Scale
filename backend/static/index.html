@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Scale Dashboard</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>Smart Scale</h1>
+      <span class="subtitle">ESP32 + MQTT + Vision Pipeline</span>
+    </div>
+    <div class="status-group">
+      <span id="badge-mqtt" class="badge badge-off">MQTT: Offline</span>
+      <span id="badge-cam" class="badge badge-off">Camera: Offline</span>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="card">
+      <div class="card-header">
+        <h2>Live Camera</h2>
+        <button id="btn-toggle-feed" class="btn btn-secondary">Pause Feed</button>
+      </div>
+      <div class="camera-box">
+        <img id="camera-feed" alt="Live scale camera" />
+        <div id="camera-placeholder" class="placeholder">Waiting for camera...</div>
+      </div>
+      <div class="actions">
+        <button id="btn-manual-capture" class="btn btn-primary">Manual Capture</button>
+        <button id="btn-upload-image" class="btn btn-secondary">Upload Image</button>
+        <input id="upload-image-input" type="file" accept="image/*" hidden />
+        <button id="btn-auto-detect" class="btn btn-toggle is-on">Auto Detect: ON</button>
+        <button id="btn-tare" class="btn btn-warn">Tare (Zero)</button>
+        <span id="action-msg" class="action-msg"></span>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>Current Reading</h2>
+        <span id="badge-pan" class="badge badge-idle">Pan Empty</span>
+      </div>
+
+      <div class="weight-display">
+        <span id="weight-value">0.0</span>
+        <span class="unit">g</span>
+      </div>
+
+      <div class="prediction-box">
+        <div class="kv">
+          <span class="k">Model</span>
+          <select id="model-select" class="calc-input" style="max-width: 240px;"></select>
+        </div>
+        <div class="kv">
+          <span class="k">Detected Item</span>
+          <span id="pred-label" class="v highlight">—</span>
+        </div>
+        <div class="kv">
+          <span class="k">Calories</span>
+          <span id="pred-calories" class="v cal-value">—</span>
+        </div>
+        <div class="kv">
+          <span class="k">Confidence</span>
+          <span id="pred-conf" class="v">—</span>
+        </div>
+        <div class="progress-track">
+          <div id="pred-conf-bar" class="progress-fill"></div>
+        </div>
+        <div class="meta-row">
+          <span>Latency: <strong id="pred-latency">—</strong></span>
+          <span>Source: <strong id="pred-source">—</strong></span>
+          <span>Last Event: <strong id="last-event">—</strong></span>
+        </div>
+      </div>
+
+      <div class="prediction-box">
+        <div class="kv">
+          <span class="k">Calorie Calculator</span>
+          <label class="calc-live-toggle">
+            <input id="calc-use-live" type="checkbox" checked />
+            Use live weight
+          </label>
+        </div>
+        <div class="calc-row">
+          <select id="calc-item" class="calc-input">
+            <option value="52">Apple (52 kcal/100g)</option>
+            <option value="89">Banana (89 kcal/100g)</option>
+            <option value="29">Lemon (29 kcal/100g)</option>
+            <option value="40">Onion (40 kcal/100g)</option>
+            <option value="77">Potato (77 kcal/100g)</option>
+            <option value="18">Tomato (18 kcal/100g)</option>
+          </select>
+          <input id="calc-weight" class="calc-input" type="number" min="0" step="0.1" value="0" placeholder="Weight (g)" disabled />
+        </div>
+        <div class="kv">
+          <span class="k">Estimated Calories</span>
+          <span id="calc-result" class="v cal-value">0.0 kcal</span>
+        </div>
+      </div>
+
+      <div id="feature-slot" class="history-section">
+        <div class="card-header">
+          <h3>Recent Detections</h3>
+          <button id="btn-clear-history" class="btn btn-ghost">Clear</button>
+        </div>
+        <ul id="history-list" class="history-list">
+          <li class="empty-row">No items scanned yet.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

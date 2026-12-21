@@ -1,0 +1,1 @@
+"""Smart Scale FastAPI backend package."""
